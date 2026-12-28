@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -12,7 +12,8 @@
   "rank.js",
   "daily.js",
   "nacl.min.js",
-  "gift.js"
+  "gift.js",
+  "modmenu.js"
  ],
  "styles": [
   "font.css",
@@ -62,6 +63,10 @@
   "gift.js": {
    "sha": "a2077a43b554c886b5da974058d8862f02983681c72892f6f871be1ba3332008",
    "size": 9126
+  },
+  "modmenu.js": {
+   "sha": "a83c8e82713c8d48c283f1f3985a8bf3a8daf11c2c11681b3083a4c511fed0ef",
+   "size": 9520
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
