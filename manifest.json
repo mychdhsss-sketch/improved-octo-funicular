@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -10,7 +10,9 @@
   "admin.js",
   "noel.js",
   "rank.js",
-  "daily.js"
+  "daily.js",
+  "nacl.min.js",
+  "gift.js"
  ],
  "styles": [
   "font.css",
@@ -52,6 +54,14 @@
   "daily.js": {
    "sha": "c681c6f9ab73cc326ad5a5233ec621f8b7947103d82a9a8572f5f58668ee83bb",
    "size": 1948
+  },
+  "nacl.min.js": {
+   "sha": "3ec535c004aeeb225785d8e93fb33bf99f52e399bd7dfc01969b5629baea5131",
+   "size": 32110
+  },
+  "gift.js": {
+   "sha": "a2077a43b554c886b5da974058d8862f02983681c72892f6f871be1ba3332008",
+   "size": 9126
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
