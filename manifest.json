@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -15,7 +15,8 @@
   "gift.js",
   "modmenu.js",
   "pilot.js",
-  "bots.js"
+  "bots.js",
+  "rooms.js"
  ],
  "styles": [
   "font.css",
@@ -77,6 +78,10 @@
   "bots.js": {
    "sha": "e24eef99935add5f14a103ac7e5a65ead9771cb5dfc4ab4409f8f0da055f5f2f",
    "size": 14175
+  },
+  "rooms.js": {
+   "sha": "c4f73436d28d1fdfa58612df84f8fb08a24aa05bcd1866179fd3178716ef2d2d",
+   "size": 5539
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
