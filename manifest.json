@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -9,7 +9,8 @@
   "online.js",
   "admin.js",
   "noel.js",
-  "rank.js"
+  "rank.js",
+  "daily.js"
  ],
  "styles": [
   "font.css",
@@ -47,6 +48,10 @@
   "rank.js": {
    "sha": "892f7c36ccb9d1ac5583f0ff53ab357b406f0f337928083ec1ada10d374f7e27",
    "size": 4993
+  },
+  "daily.js": {
+   "sha": "c681c6f9ab73cc326ad5a5233ec621f8b7947103d82a9a8572f5f58668ee83bb",
+   "size": 1948
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
