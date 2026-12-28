@@ -16,7 +16,7 @@ const PAGES={
   +toggle('shield','♾️','Sınırsız kalkan','Kalkanın hiç bitmez')
   +toggle('magnet','🧲','Sürekli mıknatıs','Balıklar sana gelir')
   +toggle('mini','🐭','Minik kedi','Küçül, kapılardan rahat geç')
-  +toggle('pilot','🤖','Otomatik pilot','Kedi kendi kendine uçar'),
+  +toggle('pilot','🤖','Otomatik pilot','Her kapıdan tam ortadan geçer'),
  oyun:online=>`<div class="row multi"><span class="ic">🐟</span><span class="tx"><b>Balık çarpanı</b><span class="seg">${[1,2,5,10].map(v=>`<button data-mx="${v}" class="${mods.fish===v?'on':''}">x${v}</button>`).join('')}</span></span></div>`
   +toggle('slow','🐢','Yavaş çekim','Oyun ağır akar',online&&'Online maçta kapalı')
   +act('score','➕','10 skor ekle','Oyun sırasında kullan',online&&'Online maçta kapalı')

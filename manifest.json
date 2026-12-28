@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -13,7 +13,8 @@
   "daily.js",
   "nacl.min.js",
   "gift.js",
-  "modmenu.js"
+  "modmenu.js",
+  "pilot.js"
  ],
  "styles": [
   "font.css",
@@ -29,15 +30,15 @@
    "size": 23322
   },
   "core.js": {
-   "sha": "f6565b245fa1e77d4bff7f2990403f3e04b116e8aeb983acbd345b858a229350",
-   "size": 20775
+   "sha": "f77530275c96946518c389f6356a3d7299e34096d40db768d9e9a9ffe2c88a93",
+   "size": 21432
   },
   "mqtt.min.js": {
    "sha": "c73b6adefa3f04e50f779a02c8b472d206f5387cd6244a55b71052e9e9134a5e",
    "size": 348086
   },
   "online.js": {
-   "sha": "316fa1cfccbfe7c363d5710d83671918b7655f64a5c177a971bf56b315522e8b",
+   "sha": "d23f21d81faaf98ae2f5451c4e06a46e0a2579cd32499c2934d71b13001ddb2a",
    "size": 20361
   },
   "admin.js": {
@@ -65,8 +66,12 @@
    "size": 9126
   },
   "modmenu.js": {
-   "sha": "a83c8e82713c8d48c283f1f3985a8bf3a8daf11c2c11681b3083a4c511fed0ef",
-   "size": 9520
+   "sha": "f0c24ee073613a616ae34f6fc01622268c0d1cb85c4725f2352d5135a272d96c",
+   "size": 9527
+  },
+  "pilot.js": {
+   "sha": "521f96a698f2b85bcca8a3466e06adba1eb8d9868152d6ce655649a49c29aa90",
+   "size": 2301
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",

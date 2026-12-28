@@ -168,7 +168,7 @@ function step(){const n=net;n.steps++;const move=speedNow()*STEP;n.d+=move;const
   if(state!=='play')return}
  if(y>floor-20){y=floor-20;crash(true)}}
 die=function(){if(!net||!net.playing)return solo.die();
- deathFx();state='dead';net.wait=RESPAWN;flash=.9;shield=0;magnet=slow=mini=ghost=0;deathSound();ui.className='';push(true)};
+ deathSound();deathFx();state='dead';net.wait=RESPAWN;flash=.9;shield=0;magnet=slow=mini=ghost=0;ui.className='';push(true)};
 update=function(dt){if(!net||!net.playing)return solo.update(dt);const n=net,now=nowMs();
  t+=dt;flash=Math.max(0,flash-dt*4);msgT-=dt;wipe=Math.max(0,wipe-dt*1.1);fxUpdate(dt);if(now>=n.start){dist+=speedNow()*dt;if(state==='play')trail(dt)}
  if(now<n.start){y=H-GROUND-FH/2;place()}else{const due=Math.floor((now-n.start)/1000/STEP);

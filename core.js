@@ -40,23 +40,28 @@ function reset(){y=H*.45;vy=0;posts=[];parts=[];score=0;fish=0;gates=0;flash=0;n
 reset();
 
 // ---------- ses ----------
-let ac,out,musicBus,voice,voiceUntil=0,lastDie=-1;const buffers=[];
+let ac,out,musicBus,voice,voiceUntil=0,lastDie=-1,hum;const buffers=[],lead=[];
+// kaydın başındaki sessiz/kısık kısım atlanır
+const onset=b=>{const d=b.getChannelData(0);let peak=0,i=0;for(let k=0;k<d.length;k+=4)peak=Math.max(peak,Math.abs(d[k]));while(i<d.length&&Math.abs(d[i])<peak*.12)i++;return Math.max(0,i/b.sampleRate-.005)};
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);
  musicBus=ac.createGain();musicBus.gain.value=.5;musicBus.connect(out);
- DEATH.forEach((d,i)=>ac.decodeAudioData(Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer,b=>{buffers[i]=b},()=>{}))}catch(e){}
+ DEATH.forEach((d,i)=>ac.decodeAudioData(Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer,b=>{lead[i]=onset(b);buffers[i]=b},()=>{}))}catch(e){}
+// Ses çıkışı sessizlikte uykuya geçmesin (uyanması sesi geciktirir): duyulmayacak kadar kısık, sürekli bir sinyal
+try{const o=ac.createOscillator();hum=ac.createGain();o.frequency.value=25;hum.gain.value=0;o.connect(hum);hum.connect(ac.destination);o.start()}catch(e){}
 function wake(){try{if(ac&&ac.state!=='running')ac.resume()}catch(e){}}
 function stopVoice(){try{voice&&voice.stop()}catch(e){}voice=null;voiceUntil=0}
 function deathSound(){if(muted||!ac)return;stopVoice();const ok=buffers.map((b,i)=>b?i:-1).filter(i=>i>=0);if(!ok.length)return;
  wake();lastDie=ok[Math.floor(Math.random()*ok.length)];
- voice=ac.createBufferSource();voice.buffer=buffers[lastDie];const a=ac.createGain();a.gain.value=1.8;voice.connect(a);a.connect(out);voice.start();voiceUntil=ac.currentTime+voice.buffer.duration}
+ voice=ac.createBufferSource();voice.buffer=buffers[lastDie];const a=ac.createGain();a.gain.value=1.8;voice.connect(a);a.connect(out);voice.start(0,lead[lastDie]);voiceUntil=ac.currentTime+voice.buffer.duration-lead[lastDie]}
 function tone(f,to,d,type,v,when,bus){const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,when);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,when+d);
  a.gain.setValueAtTime(.001,when);a.gain.linearRampToValueAtTime(v,when+.008);a.gain.exponentialRampToValueAtTime(.001,when+d);o.connect(a);a.connect(bus);o.start(when);o.stop(when+d+.02)}
 function beep(f,to,d,type='square',v=.06){if(muted||!ac)return;try{wake();tone(f,to,d,type,v*2.5,ac.currentTime,out)}catch(e){}}
 // arka plan müziği: kısa, neşeli bir döngü
 const MEL=[72,0,76,79,0,76,81,79,0,76,74,0,72,74,76,0,77,0,81,84,0,81,79,76,0,79,74,0,71,74,72,0],BASS=[48,45,53,55];
 let noteAt=0,noteI=0;const hz=n=>440*2**((n-69)/12);
-setInterval(()=>{if(!ac||muted||!music||document.hidden||ac.state!=='running'||ac.currentTime<voiceUntil){noteAt=0;return}
+setInterval(()=>{if(hum)hum.gain.value=muted||document.hidden?0:.001;
+ if(!ac||muted||!music||document.hidden||ac.state!=='running'||ac.currentTime<voiceUntil){noteAt=0;return}
  if(!noteAt||noteAt<ac.currentTime)noteAt=ac.currentTime+.05;
  while(noteAt<ac.currentTime+.3){const n=MEL[noteI%MEL.length];if(n)tone(hz(n),hz(n),.22,'triangle',.055,noteAt,musicBus);
   if(noteI%4===0){const b=BASS[(noteI/8|0)%BASS.length]+(noteI%8?7:0);tone(hz(b),hz(b),.32,'sine',.11,noteAt,musicBus)}
@@ -144,7 +149,7 @@ function endRun(){if(banked)return;banked=true;games++;save('games',games);save(
 function deathFx(){const cx=CX();shake=1;burst(cx,y,'puff',12,'#fff',130);burst(cx,y,'feather',16,'#ffe2b8',170);burst(cx,y,'spark',14,'#ffd23f',220)}
 function crash(floorHit){if(safeT>0){if(floorHit)vy=-390;return}
  if(shield>0){shield--;safeT=1.4;flash=.4;shake=.6;vy=floorHit?-420:-200;burst(CX(),y,'spark',18,'#9ef6ff',190);floatText(CX()+20,y-48,shield?'1 KALKAN KALDI':'KALKAN KIRILDI','#9ef6ff',16);beep(200,500,.2);return}die()}
-function die(){endRun();combo=0;state='over';deadAt=t;flash=.9;deathSound();deathFx();const id=++runId;setTimeout(()=>{if(state==='over'&&id===runId)over()},900)}
+function die(){deathSound();endRun();combo=0;state='over';deadAt=t;flash=.9;deathFx();const id=++runId;setTimeout(()=>{if(state==='over'&&id===runId)over()},900)}
 function update(dt){
  if(state==='pause')return;
  t+=dt;fxUpdate(dt);flash=Math.max(0,flash-dt*4);msgT-=dt;wipe=Math.max(0,wipe-dt*1.1);
