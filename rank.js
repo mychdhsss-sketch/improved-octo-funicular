@@ -44,11 +44,11 @@ function board(){close();
  close=()=>{clearTimeout(t1);clearTimeout(t2);clearTimeout(soon);clients.forEach(c=>c.end(true));close=()=>{}}}
 
 const prevMenu=menu;
-menu=function(){close();prevMenu();ui.querySelector('.tiles').insertAdjacentHTML('afterend','<button class="rankbtn" data-c="board">🏅 Sıralama</button>')};
+menu=function(){close();prevMenu();ui.querySelector('.stats').insertAdjacentHTML('afterbegin','<button class="rankbtn" data-c="board">🏅 Sıralama</button>')};
 ui.addEventListener('click',e=>{const el=e.target.closest('button');if(!el||el.dataset.c!=='board')return;beep(600,900,.06,'sine',.08);board()});
-{const s=document.createElement('style');s.textContent='.rankbtn{font-size:18px;padding:8px}#board{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;flex:none}'
+{const s=document.createElement('style');s.textContent='.stats button.rankbtn{width:auto;min-height:0;margin:0 0 3px;font-size:14px;padding:8px 11px;border-radius:16px;white-space:nowrap}#board{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;flex:none}'
  +'.rank{display:flex;align-items:center;gap:8px;width:min(330px,100%);box-sizing:border-box;background:#fff6e0;border:3px solid var(--ink);border-radius:16px;padding:3px 12px;font-weight:700}'
  +'.rank b{width:30px;font-size:18px;flex:none}.rank canvas.pv{width:50px;height:40px}.rank span{flex:1;text-align:left;overflow:hidden;white-space:nowrap}.rank em{font-style:normal;flex:none}.rank.me{background:linear-gradient(#ffe45e,#ffd06a)}'
- +'@media (max-height:620px){canvas.hero{width:150px;height:96px}.logo{margin-top:8px}}';document.head.appendChild(s)}
+ +'@media (max-height:620px){canvas.hero{width:150px;height:96px}.logo{margin-top:8px}}@media (max-width:340px){.logo{transform:scale(.82);transform-origin:top center}}';document.head.appendChild(s)}
 if(ui.classList.contains('main'))menu();
 })();

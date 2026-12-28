@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -45,8 +45,8 @@
    "size": 14803
   },
   "rank.js": {
-   "sha": "4efc300e260fdd659fa2108dc199d53d4a35b2976694d8106be46427886bb6ec",
-   "size": 4815
+   "sha": "892f7c36ccb9d1ac5583f0ff53ab357b406f0f337928083ec1ada10d374f7e27",
+   "size": 4993
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
