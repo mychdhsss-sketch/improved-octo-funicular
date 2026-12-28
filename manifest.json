@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -14,7 +14,8 @@
   "nacl.min.js",
   "gift.js",
   "modmenu.js",
-  "pilot.js"
+  "pilot.js",
+  "bots.js"
  ],
  "styles": [
   "font.css",
@@ -66,12 +67,16 @@
    "size": 9126
   },
   "modmenu.js": {
-   "sha": "f0c24ee073613a616ae34f6fc01622268c0d1cb85c4725f2352d5135a272d96c",
-   "size": 9527
+   "sha": "a033912ed6edde3ce70d9c0469b9b75568cdeca801f67bf0ef8c9aea387c0841",
+   "size": 9565
   },
   "pilot.js": {
    "sha": "521f96a698f2b85bcca8a3466e06adba1eb8d9868152d6ce655649a49c29aa90",
    "size": 2301
+  },
+  "bots.js": {
+   "sha": "e24eef99935add5f14a103ac7e5a65ead9771cb5dfc4ab4409f8f0da055f5f2f",
+   "size": 14175
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",

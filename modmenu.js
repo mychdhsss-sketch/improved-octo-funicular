@@ -40,7 +40,7 @@ modPanel=function(info){
  const wasOpen=panel.style.display==='flex'&&!!panel.querySelector('.mm'),scroll=wasOpen?panel.scrollTop:0;
  prevPanel(info);   // gift.js kendi ekran durumunu burada sıfırlar
  const online=!!(net&&net.playing),used=CHEATS.filter(k=>mods[k]).length,extra=(mods.fish>1)+mods.slow+mods.cam,all=used+extra;
- const sub=online?'Online maç arkada devam ediyor':resumeAfter?'Oyun duraklatıldı':all?all+' hile açık':'Tüm hileler kapalı';
+ const sub=online?(net.bot?'Bot maçı duraklatıldı':'Online maç arkada devam ediyor'):resumeAfter?'Oyun duraklatıldı':all?all+' hile açık':'Tüm hileler kapalı';
  const badge={hile:used,oyun:extra};
  panel.innerHTML=`<div class="mm${wasOpen?'':' in'}">
   <div class="mmh"><span class="crown">👑</span><span class="tx"><b>Admin Mod Menü</b><small>${sub}</small></span>${all?'<button class="off" data-mm="alloff">Hepsini kapat</button>':''}<button class="x" data-z="close" aria-label="Kapat">✕</button></div>
