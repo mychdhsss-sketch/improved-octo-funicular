@@ -32,7 +32,7 @@ const PAGES={
   +act('shall','🤝','Herkese kalkan','Takımın hepsi korunur',off)
   +act('selfrev','⚡','Hemen doğ','Beklemeden geri dön',off)},
  hediye:()=>row('data-g="gift"','🎁','Oyunculara gönder','Balık yolla, kedi aç',go,'gift')
-  +'<p class="note">Listede, güncel oyunu hesabıyla açmış oyuncular görünür. Hediye, oyuncu ana menüdeyken gelir.</p>'
+  +'<p class="note">İsmini yazarak hesabı olan ya da olmayan herkese gönderebilirsin. Hediye, oyuncu ana menüdeyken gelir.</p>'
 };
 
 const prevPanel=modPanel;

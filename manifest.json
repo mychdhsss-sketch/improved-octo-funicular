@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -12,6 +12,7 @@
   "rank.js",
   "daily.js",
   "nacl.min.js",
+  "names.js",
   "gift.js",
   "modmenu.js",
   "pilot.js",
@@ -63,13 +64,17 @@
    "sha": "3ec535c004aeeb225785d8e93fb33bf99f52e399bd7dfc01969b5629baea5131",
    "size": 32110
   },
+  "names.js": {
+   "sha": "7c9d986102748a21d82a05c5d51e05d8a162ecd3fe7cb8acf8498ec43f2b1892",
+   "size": 7684
+  },
   "gift.js": {
-   "sha": "a2077a43b554c886b5da974058d8862f02983681c72892f6f871be1ba3332008",
-   "size": 9126
+   "sha": "83f8391ac850d44bed3aaf481f2640fb062dfe2b72631d26ad9bc9b721869fdc",
+   "size": 11609
   },
   "modmenu.js": {
-   "sha": "a033912ed6edde3ce70d9c0469b9b75568cdeca801f67bf0ef8c9aea387c0841",
-   "size": 9565
+   "sha": "74e77d2cc021982d6663db74f12e376acdf6b4639c5581f460c8b6d76d8a1469",
+   "size": 9569
   },
   "pilot.js": {
    "sha": "521f96a698f2b85bcca8a3466e06adba1eb8d9868152d6ce655649a49c29aa90",
