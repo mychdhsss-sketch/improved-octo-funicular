@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -50,8 +50,8 @@
    "size": 8933
   },
   "noel.js": {
-   "sha": "c97891a8b89514a57cf9850c95bab90e005a53f78dfff5a72e680677d10e4ae5",
-   "size": 14827
+   "sha": "da869a14d557d6e06bc4785df2445933a73e5fdf6c0930fa0a37417b32195670",
+   "size": 16641
   },
   "rank.js": {
    "sha": "892f7c36ccb9d1ac5583f0ff53ab357b406f0f337928083ec1ada10d374f7e27",

@@ -1,11 +1,29 @@
-// ---------- Yılbaşı teması: her yıl 31 Aralık ve 1 Ocak (telefonun tarihiyle) ----------
-const isNewYear=d=>(d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1);
+// ---------- Yılbaşı teması: her yıl 31 Aralık 00:00'dan 2 Ocak 00:00'a kadar, Türkiye saatiyle ----------
+// Telefonun takvimi ileri alınabildiği için tarih internetten sorulur; telefonun saatine güvenilmez.
+const TR=3*36e5;   // Türkiye saati (UTC+3)
+const isNewYear=ms=>{const d=new Date(ms+TR),m=d.getUTCMonth(),day=d.getUTCDate();return(m===11&&day===31)||(m===0&&day===1)};
+let clock=null;   // {at: gerçek an (ms), perf: o andaki performance.now()}
+const realNow=()=>clock?clock.at+(performance.now()-clock.perf):null;
+const TIME_SOURCES=[
+ // güncelleme sunucusu: "expires" = sunucunun saati + önbellek süresi
+ [()=>BUILD.url&&BUILD.url+'manifest.json',res=>{const age=/max-age=(\d+)/.exec(res.headers.get('cache-control')||'');
+   return age?Date.parse(res.headers.get('expires'))-age[1]*1000:0}],
+ [()=>'https://www.cloudflare.com/cdn-cgi/trace',async res=>{const m=/^ts=(\d+(?:\.\d+)?)$/m.exec(await res.text());return m?m[1]*1000:0}]];
+async function askTime([url,read]){const u=url();if(!u)return false;const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),7000),p0=performance.now();
+ try{const res=await fetch(u+'?t='+Math.random().toString(36).slice(2),{cache:'no-store',signal:stop.signal});if(!res.ok)return false;
+  const ms=await read(res),p1=performance.now();if(!(ms>17e11))return false;clock={at:ms+(p1-p0)/2,perf:p1};return true}
+ catch(e){return false}finally{clearTimeout(timer)}}
+let asking=false,asked=-1e9;
+async function syncClock(){if(asking)return;asking=true;asked=performance.now();
+ for(const source of TIME_SOURCES)if(await askTime(source))break;
+ asking=false;checkXmas();syncIcon()}
 const xmasForced=()=>{try{return isAdmin()&&localStorage.getItem('xmasPreview')==='1'}catch(e){return false}};
 let XMAS=false;
-const newYearNo=()=>{const d=new Date();return d.getMonth()===0?d.getFullYear():d.getFullYear()+1};
+const newYearNo=()=>{const d=new Date((realNow()??Date.now())+TR);return d.getUTCMonth()===0?d.getUTCFullYear():d.getUTCFullYear()+1};
 // uygulama ikonu (yalnızca ikon değiştirebilen uygulama sürümlerinde: 14+)
 // istek her seferinde yeniden gönderilir (uygulama zaten doğru ikondaysa bir şey yapmaz)
 function syncIcon(){const want=XMAS?'noel':'normal';if(BUILD.version<14)return;
+ if(!XMAS&&!clock&&isNewYear(Date.now()))return;   // tarih henüz doğrulanamadı: ikona dokunma
  try{if(window.AndroidApp&&AndroidApp.setIcon)AndroidApp.setIcon(want);
   else{const h=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.app;if(h)h.postMessage('icon:'+want)}}catch(e){}}
 
@@ -15,7 +33,7 @@ const JINGLE=[[76,0,76,0,76,0,0,0, 76,0,76,0,76,0,0,0, 76,0,79,0,72,0,0,74, 76,0
  77,0,77,0,77,0,0,77, 77,0,76,0,76,0,76,76, 76,0,74,0,74,0,76,0, 74,0,0,0,79,0,0,0],[48,48,48,48,53,48,50,55]];
 function setTune(t){MEL.splice(0,MEL.length,...t[0]);BASS.splice(0,BASS.length,...t[1]);noteI=0}
 
-function checkXmas(){const v=isNewYear(new Date())||xmasForced();
+function checkXmas(){const now=realNow(),v=(now!==null&&isNewYear(now))||xmasForced();
  if(v!==XMAS){XMAS=v;setTune(v?JINGLE:NORMAL_TUNE);document.body.classList.toggle('xmas',v);if(ui.classList.contains('main'))menu()}}
 
 // ---------- çizim yardımcıları ----------
@@ -135,6 +153,11 @@ function toggleXmasPreview(){try{localStorage.setItem('xmasPreview',xmasForced()
 
 {const s=document.createElement('style');s.textContent='.nybanner{flex:none;color:#fff;font:700 17px Fredoka,sans-serif;background:linear-gradient(#f0445a,#a80f28);border:3px solid #2b1d44;border-radius:14px;padding:2px 14px;box-shadow:0 4px 0 rgba(43,29,68,.4)}body.xmas .logo{margin-top:14px}';document.head.appendChild(s)}
 checkXmas();menu();
-setInterval(()=>{checkXmas();syncIcon()},5000);
+setInterval(()=>{checkXmas();
+ // doğrulanamadıysa sık, doğrulandıysa arada bir yeniden sor
+ if(performance.now()-asked>(clock?3e5:15e3))syncClock()},1000);
+setInterval(syncIcon,5000);
 setTimeout(syncIcon,1500);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkXmas();syncIcon()}});
+syncClock();
+window.addEventListener('online',syncClock);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkXmas();syncClock()}});
