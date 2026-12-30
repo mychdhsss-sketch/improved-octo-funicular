@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -17,7 +17,8 @@
   "modmenu.js",
   "pilot.js",
   "bots.js",
-  "rooms.js"
+  "rooms.js",
+  "guard.js"
  ],
  "styles": [
   "font.css",
@@ -41,7 +42,7 @@
    "size": 348086
   },
   "online.js": {
-   "sha": "d23f21d81faaf98ae2f5451c4e06a46e0a2579cd32499c2934d71b13001ddb2a",
+   "sha": "10ce15c7ff49d8170dcd997a0dbc7ec7b15c7de5e9fe8754370b4b4b1252521a",
    "size": 20361
   },
   "admin.js": {
@@ -85,8 +86,12 @@
    "size": 14175
   },
   "rooms.js": {
-   "sha": "c4f73436d28d1fdfa58612df84f8fb08a24aa05bcd1866179fd3178716ef2d2d",
+   "sha": "24fafacaa76013dc79a5fbfec427264b1f40616781f1d1c34254fb51bcb830a0",
    "size": 5539
+  },
+  "guard.js": {
+   "sha": "3a3642f5d0c13dad5e1b42e9bc0d3bf30615c2b126f9c62fd48b26aae150f9e3",
+   "size": 9747
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
