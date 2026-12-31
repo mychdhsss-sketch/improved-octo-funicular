@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -18,7 +18,8 @@
   "pilot.js",
   "bots.js",
   "rooms.js",
-  "guard.js"
+  "guard.js",
+  "newyear.js"
  ],
  "styles": [
   "font.css",
@@ -92,6 +93,10 @@
   "guard.js": {
    "sha": "3a3642f5d0c13dad5e1b42e9bc0d3bf30615c2b126f9c62fd48b26aae150f9e3",
    "size": 9747
+  },
+  "newyear.js": {
+   "sha": "38666edf09f000f2aa4dd18e266b05caa9a7e4e647b730b37643c46edbe32b3c",
+   "size": 5191
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
