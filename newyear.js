@@ -43,7 +43,24 @@ function frame(){requestAnimationFrame(frame);const s=showTime(),menuUp=ui.class
  // patlama sesleri (ses kapalıysa beep çalmaz)
  const b=Math.floor((s-LIFE*.18)/GAP);
  if(b!==boomed&&!document.hidden){boomed=b;if(b%2===0){beep(150+rnd(b,6)*90,45,.32,'sine',.09);beep(1900+rnd(b,7)*900,600,.18,'triangle',.018)}}
- if(!hailed){hailed=true;if(!menuUp){msg='MUTLU YILLAR! 🎆';msgT=4}}}
+ if(!hailed){hailed=true;if(!menuUp&&!announce){msg='MUTLU YILLAR! 🎆';msgT=4}}}
+
+// ---------- yeni yıl hediyesi: 1 Ocak'ta herkese 2000 balık (her profil yılda bir kez) ----------
+const GIFT=2000;
+OWN.push('nygift');   // hesapların ve misafirin hediyesi ayrı sayılır
+let announce=false;
+function giveGift(){const now=realNow();if(now===null)return;   // yalnızca doğrulanmış internet saatiyle
+ const d=new Date(now+TR),year=d.getUTCFullYear();if(d.getUTCMonth()!==0||d.getUTCDate()!==1||load('nygift',0)>=year)return;
+ save('nygift',year);if(load('nygift',0)!==year)return;   // kaydedilemiyorsa tekrar tekrar verme
+ wallet+=GIFT;save('fish',wallet);announce=true;
+ if(!ui.classList.contains('on')){msg='+'+GIFT+' 🐟 YENİ YIL HEDİYESİ!';msgT=5}
+ else if(ui.classList.contains('main'))menu()}
+// pencere, oyunu bölmemek için menü ekranındayken açılır
+function showGift(){if(!announce||!ui.classList.contains('on')||panel.style.display==='flex')return;announce=false;
+ const box=document.createElement('div');box.id='nygift';
+ box.innerHTML=`<div class="card"><h2>🎆 Mutlu yıllar!</h2>Yeni yıl hediyen:<br><b>🐟 ${GIFT} balık</b><br><button class="big">Teşekkürler!</button></div>`;
+ box.querySelector('button').onclick=()=>box.remove();document.body.appendChild(box);beep(660,1320,.25,'sine',.1)}
+setInterval(()=>{giveGift();showGift()},300);
 
 // ---------- geri sayım: ana ekranda oyunun adının üstünde ----------
 const two=v=>String(v).padStart(2,'0');
@@ -64,6 +81,8 @@ toggleXmasPreview=function(){prevToggle();previewUntil=xmasForced()?performance.
  +'.nycount{flex:none;display:flex;align-items:center;gap:9px;color:#fff;font-family:Fredoka,sans-serif;background:linear-gradient(#3a1f7a,#1d1147);border:3px solid #2b1d44;border-radius:16px;padding:3px 14px;box-shadow:0 4px 0 rgba(43,29,68,.4)}'
  +'.nycount small{font-size:14px;font-weight:700}.nycount b{font-size:25px;color:#ffd23f;font-variant-numeric:tabular-nums;letter-spacing:1px}'
  +'.nycount.last b{color:#ff6f7f;animation:nytick 1s infinite}@keyframes nytick{from{transform:scale(1.25)}}'
- +'.nycount{margin-top:36px}body.xmas .nycount+.logo{margin-top:0}.nycount~.nybanner{display:none}';document.head.appendChild(s)}
+ +'.nycount{margin-top:36px}body.xmas .nycount+.logo{margin-top:0}.nycount~.nybanner{display:none}'
+ +'#nygift{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,14,44,.5);padding:16px;font-family:Fredoka,-apple-system,sans-serif;color:var(--ink);text-align:center}'
+ +'#nygift .card{min-width:240px}#nygift b{font-size:28px}';document.head.appendChild(s)}
 frame();countdown();
 })();

@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -95,8 +95,8 @@
    "size": 9747
   },
   "newyear.js": {
-   "sha": "38666edf09f000f2aa4dd18e266b05caa9a7e4e647b730b37643c46edbe32b3c",
-   "size": 5191
+   "sha": "e12df3451f203ba9e2540efdc8a79aa09bc58ada7e7d3d8c6f1fff2c5ee1e6eb",
+   "size": 6782
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
