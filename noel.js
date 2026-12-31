@@ -15,7 +15,7 @@ async function askTime([url,read]){const u=url();if(!u)return false;const stop=n
  catch(e){return false}finally{clearTimeout(timer)}}
 let asking=false,asked=-1e9;
 async function syncClock(){if(asking)return;asking=true;asked=performance.now();
- for(const source of TIME_SOURCES)if(await askTime(source))break;
+ await new Promise(done=>{let left=TIME_SOURCES.length;TIME_SOURCES.forEach(s=>askTime(s).then(ok=>{if(ok||!--left)done()}))});
  asking=false;checkXmas();syncIcon()}
 const xmasForced=()=>{try{return isAdmin()&&localStorage.getItem('xmasPreview')==='1'}catch(e){return false}};
 let XMAS=false;
@@ -33,7 +33,17 @@ const JINGLE=[[76,0,76,0,76,0,0,0, 76,0,76,0,76,0,0,0, 76,0,79,0,72,0,0,74, 76,0
  77,0,77,0,77,0,0,77, 77,0,76,0,76,0,76,76, 76,0,74,0,74,0,76,0, 74,0,0,0,79,0,0,0],[48,48,48,48,53,48,50,55]];
 function setTune(t){MEL.splice(0,MEL.length,...t[0]);BASS.splice(0,BASS.length,...t[1]);noteI=0}
 
-function checkXmas(){const now=realNow(),v=(now!==null&&isNewYear(now))||xmasForced();
+// Son doğrulanan yılbaşı tarihi saklanır: sonraki açılışta tema ve müzik cevap beklemeden başlar.
+// Yalnızca internetten doğrulanan 31 Aralık–1 Ocak anı yazıldığı için takvimi ileri almak bir şey açmaz.
+const seenXmas=()=>{try{const s=+localStorage.getItem('xmasSeen'),d=Date.now();return isNewYear(s)&&isNewYear(d)&&d>s-36e5&&d-s<2*864e5}catch(e){return false}};
+function remember(now){try{const s=+localStorage.getItem('xmasSeen');
+ if(!isNewYear(now)){if(s)localStorage.removeItem('xmasSeen')}else if(Math.abs(now-s)>6e4)localStorage.setItem('xmasSeen',Math.round(now))}catch(e){}}
+// hiç kayıt yoksa (ilk açılış) normal müzik çalıp sonra değişmesin diye en çok 4 saniye beklenir
+const OPENED=performance.now();
+musicHold=()=>!clock&&!XMAS&&isNewYear(Date.now())&&performance.now()-OPENED<4000;
+
+function checkXmas(){const now=realNow();if(now!==null)remember(now);
+ const v=(now===null?seenXmas():isNewYear(now))||xmasForced();
  if(v!==XMAS){XMAS=v;setTune(v?JINGLE:NORMAL_TUNE);document.body.classList.toggle('xmas',v);if(ui.classList.contains('main'))menu()}}
 
 // ---------- çizim yardımcıları ----------

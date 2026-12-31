@@ -63,8 +63,9 @@ function beep(f,to,d,type='square',v=.06){if(muted||!ac)return;try{wake();tone(f
 // arka plan müziği: kısa, neşeli bir döngü
 const MEL=[72,0,76,79,0,76,81,79,0,76,74,0,72,74,76,0,77,0,81,84,0,81,79,76,0,79,74,0,71,74,72,0],BASS=[48,45,53,55];
 let noteAt=0,noteI=0;const hz=n=>440*2**((n-69)/12);
+let musicHold=()=>true;   // noel.js yüklenince karar verir (o ana kadar yanlış müzik başlamasın)
 setInterval(()=>{if(hum)hum.gain.value=muted||document.hidden?0:.001;
- if(!ac||muted||!music||document.hidden||ac.state!=='running'||ac.currentTime<voiceUntil){noteAt=0;return}
+ if(!ac||muted||!music||document.hidden||ac.state!=='running'||ac.currentTime<voiceUntil||musicHold()){noteAt=0;return}
  if(!noteAt||noteAt<ac.currentTime)noteAt=ac.currentTime+.05;
  while(noteAt<ac.currentTime+.3){const n=MEL[noteI%MEL.length];if(n)tone(hz(n),hz(n),.22,'triangle',.055,noteAt,musicBus);
   if(noteI%4===0){const b=BASS[(noteI/8|0)%BASS.length]+(noteI%8?7:0);tone(hz(b),hz(b),.32,'sine',.11,noteAt,musicBus)}

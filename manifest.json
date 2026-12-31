@@ -1,5 +1,5 @@
 {
- "version": 33,
+ "version": 34,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -35,8 +35,8 @@
    "size": 23684
   },
   "core.js": {
-   "sha": "6633658ad310a7ce0d32fbacf5c4e8a1aed0af8cf96e1ab12c2aabcfa1ebbae9",
-   "size": 22172
+   "sha": "e712170a171f1c594097fea8db82f9a82d216a78dbf467148de4a1b0e5a81e8a",
+   "size": 22289
   },
   "mqtt.min.js": {
    "sha": "c73b6adefa3f04e50f779a02c8b472d206f5387cd6244a55b71052e9e9134a5e",
@@ -51,8 +51,8 @@
    "size": 8933
   },
   "noel.js": {
-   "sha": "da869a14d557d6e06bc4785df2445933a73e5fdf6c0930fa0a37417b32195670",
-   "size": 16641
+   "sha": "580676978ae288ae3d6b915d8e07b4920d8221dbe043b435002d1c45d70f3776",
+   "size": 17586
   },
   "rank.js": {
    "sha": "892f7c36ccb9d1ac5583f0ff53ab357b406f0f337928083ec1ada10d374f7e27",
