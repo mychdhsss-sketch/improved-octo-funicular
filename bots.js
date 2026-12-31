@@ -33,7 +33,7 @@ menu=function(){prevMenu();const old=ui.querySelector('[data-n=lobby]');if(!old)
 const NAMES=['Mert','Zeynep','Efe','Elif','kedici34','Arda','Defne','PamukPati','Yiğit_06','Nisa','BoraTR','Miraç','Ecrin','Kaan','minnoş','Berk','Azra','Toprak'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let squad=null;
-function roster_(){if(!squad){const names=shuffle(NAMES.filter(n=>n.toLowerCase()!==myName.toLowerCase())),cats=shuffle(CATS.map((c,i)=>i));
+function roster_(){if(!squad){const names=shuffle(NAMES.filter(n=>n.toLowerCase()!==myName.toLowerCase())),cats=shuffle(CATS.map((c,i)=>i).filter(i=>onSale(CATS[i][0])));
   squad=names.slice(0,MAXBOT).map((n,i)=>({name:n,cat:cats[i%cats.length]}))}
  return squad}
 function botScreen(){const team=roster_().slice(0,count);

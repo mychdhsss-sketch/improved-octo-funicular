@@ -48,6 +48,7 @@ const JETS={
  hippi:{col:['#9b5de5','#f15bb5'],tanks:[[-.30,.04,-.24,.50],[.22,-.02,.22,.50]]},
  noel:{col:['#c1121f','#2b9348'],tanks:[[-.38,.16,-.30,.54],[.43,.04,.28,.54]]},
  pamuk:{col:['#ff8fab','#a2d2ff'],tanks:[[-.40,-.10,-.55,.52],[.20,-.33,.22,.50]]},
+ kartopu:{col:['#d7263d','#2a9d63'],tanks:[[-.30,.10,-.22,.46],[.30,.09,.22,.46]]},
  dansci:{col:['#ffc93c','#7b2ff7'],tanks:[[-.30,.10,-.22,.52],[.31,.05,.22,.52]]},
  ekmek:{col:['#c9772f','#fff0cf'],tanks:[[-.47,.10,-.20,.56],[.47,.10,.20,.56]]}};
 function tank(len,col,boost,ph){const L=len,R=L*.2,fl=L*(boost?.8:.42)*(1+Math.sin(t*38+ph)*.14);
@@ -74,15 +75,18 @@ function sticker(img){const key=img.src;if(stickers[key])return stickers[key];
 
 // GIF'ten hazırlanan hareketli kedi: 67 kare, 10 sütun (yeşil ekran silinmiş, kenarlıklı)
 const GIF={cols:10,n:67,w:243,h:260,ms:2230};
+// hareketli kediler: kare düzeni, süre, boy (diğer kedilere göre) ve ışık rengi
+const ANIM={dansci:{...GIF,scale:1.22,glow:'#c9a2ff',hue:0},
+ kartopu:{cols:5,n:15,w:283,h:442,ms:600,scale:1.38,glow:'#bfe6ff',hue:1}};
 function drawCat(id,x,y0,m,boost){g.save();g.translate(x,y0);
- const j=JETS[id],anim=id==='dansci',img=imgs[id],ok=img&&img.complete&&img.naturalWidth;
+ const j=JETS[id],anim=ANIM[id],img=imgs[id],ok=img&&img.complete&&img.naturalWidth;
  const st=!anim&&ok?sticker(img):null;
- const h=anim?m*1.22:st?st.h*m:m,w=anim?h*GIF.w/GIF.h:st?st.w*m:m;
- if(anim)glow(0,0,m*(.78+Math.sin(performance.now()/250)*.05),'#c9a2ff',.55);
+ const h=anim?m*anim.scale:st?st.h*m:m,w=anim?h*anim.w/anim.h:st?st.w*m:m;
+ if(anim)glow(0,0,m*(.78+Math.sin(performance.now()/250)*.05),anim.glow,.55);
  for(let i=0;i<j.tanks.length;i++){const[tx,ty,a,s]=j.tanks[i];g.save();g.translate(tx*w,ty*h);g.rotate(a);tank(s*m,j.col,boost,i*2);g.restore()}
- if(anim&&ok){const f=Math.floor(performance.now()%GIF.ms/GIF.ms*GIF.n);   // oyun dursa da dans etmeye devam eder
-  g.drawImage(img,f%GIF.cols*GIF.w,Math.floor(f/GIF.cols)*GIF.h,GIF.w,GIF.h,-w/2,-h/2,w,h);
-  const A=g.globalAlpha;for(let i=0;i<3;i++){const a=t*2.2+i*TAU/3;g.globalAlpha=A*(.5+.5*Math.abs(Math.sin(a)));star(Math.cos(a)*w*.66,Math.sin(a)*h*.24,m*.055,`hsl(${(t*40+i*120)%360},100%,75%)`)}g.globalAlpha=A}
+ if(anim&&ok){const f=Math.floor(performance.now()%anim.ms/anim.ms*anim.n);   // oyun dursa da dans etmeye devam eder
+  g.drawImage(img,f%anim.cols*anim.w,Math.floor(f/anim.cols)*anim.h,anim.w,anim.h,-w/2,-h/2,w,h);
+  const A=g.globalAlpha;for(let i=0;i<3;i++){const a=t*2.2+i*TAU/3;g.globalAlpha=A*(.5+.5*Math.abs(Math.sin(a)));star(Math.cos(a)*w*.66,Math.sin(a)*h*.24,m*.055,anim.hue?['#fff','#ffd23f','#9fdcff'][i]:`hsl(${(t*40+i*120)%360},100%,75%)`)}g.globalAlpha=A}
  else if(st)g.drawImage(st.c,-st.cw*m/2,-st.ch*m/2,st.cw*m,st.ch*m);else circle(0,0,m*.35,'#aaa');
  g.restore()}
 function star(x,y,r,f){g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}g.closePath();g.fillStyle=f;g.fill()}

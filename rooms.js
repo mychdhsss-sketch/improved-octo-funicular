@@ -2,7 +2,7 @@
 // Public odanın kurucusu birkaç saniyede bir "buradayım" mesajı yollar; liste yalnızca o an sesi gelen odaları gösterir,
 // böylece kapanmış oda listede kalmaz. Private oda hiçbir şey duyurmaz, yalnızca kodla girilir.
 (()=>{
-const ROOMS='ucankedi/pub2/',ALIVE=8000;
+const ROOMS='ucankedi/pub3/',ALIVE=8000;
 
 // ---------- kurucu: odayı duyur ----------
 function announce(extra){const n=net;if(!n||n.role!=='h'||!n.public||!n.ready)return;

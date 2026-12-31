@@ -10,8 +10,11 @@ const CATS=[
  ['noel','Noel',240,'Kalkanla başlar',{shield:1}],
  ['pamuk','Pamuk',400,'Kalkanla başlar, balık 2 kat',{shield:1,x2:1}],
  ['dansci','Dansçı',1000,'2 kullanımlık kalkanla doğar, balık 2 kat, mıknatıs gibi çeker',{shield:2,x2:1,pull:150}],
- ['ekmek','Ekmek',500,'Kalkanla başlar, kabuğu 25 kapıda bir yenilenir, tam ortadan geçişte +1 balık',{shield:1,regen:25,crumb:1}]];
-const imgs={};CATS.forEach(c=>{imgs[c[0]]=new Image();imgs[c[0]].src=asset('c_'+c[0]+(c[0]==='dansci'?'.webp':'.png'))});
+ ['ekmek','Ekmek',500,'Kalkanla başlar, kabuğu 25 kapıda bir yenilenir, tam ortadan geçişte +1 balık',{shield:1,regen:25,crumb:1}],
+ ['kartopu','Kartopu',2000,'Yılbaşına özel, sınırlı süreli. 2 kullanımlık kalkan, balık 2 kat, mıknatıs, güçler uzun sürer',{shield:2,x2:1,pull:150,long:1}]];
+const WEBP=['dansci','kartopu'];   // hareketli kediler
+let onSale=id=>id!=='kartopu';     // sınırlı süreli kedi ne zaman satılır: newyear.js belirler
+const imgs={};CATS.forEach(c=>{imgs[c[0]]=new Image();imgs[c[0]].src=asset('c_'+c[0]+(WEBP.includes(c[0])?'.webp':'.png'))});
 const MODES=[['Rahat',.85,30],['Normal',1,0],['Zor',1.18,-18]];
 const SESSION=(()=>{try{return localStorage.getItem('session')||''}catch(e){return''}})();
 const OWN=['best','fish','sel','owned','mode','games','total','perfect','claimed','team'];
@@ -112,9 +115,9 @@ function settings(){show(`<h2>Ayarlar</h2><div class="card">İsmin (online'da ke
  +btn('checkupd','⬇️ Güncellemeleri denetle')+btn('menu','← Kaydet ve geri','big back'),true)}
 ui.addEventListener('input',e=>{if(e.target.id!=='name')return;myName=e.target.value.trim().slice(0,12)||'Kedi';save('name',myName)});
 const PERKS={shield:v=>v>1?'🛡️×2':'🛡️',x2:()=>'🐟×2',pull:()=>'🧲',long:()=>'⏳+',small:()=>'🐭',regen:v=>'🔁🛡️',crumb:()=>'🎯🐟'};
-function shop(){const order=[8,0,1,2,3,4,5,6,7,9];
- show(`<h2>Kediler · 🐟 ${wallet}</h2><div class="grid">`+order.map(i=>{const c=CATS[i],own=owned>>i&1,tier=c[0]==='dansci'?'legend':c[2]>=200?'epic':c[2]>=60?'rare':'';
-  return btn('cat'+i,(tier==='legend'?'<span class="ribbon">★ EFSANE</span>':'')+catPic(i)+`<b>${c[1]}</b><small>${c[3]}</small><div class="chips">${Object.entries(c[4]).map(([k,v])=>`<span>${PERKS[k](v)}</span>`).join('')}</div><span class="price ${own?'ok':''}">${i===sel?'✓ Seçili':own?'Seç':'🐟 '+c[2]}</span>`,`catcard ${tier} ${i===sel?'sel':''}`)}).join('')+'</div>'+btn('menu','← Geri','back'),true)}
+function shop(){const order=[10,8,0,1,2,3,4,5,6,7,9].filter(i=>owned>>i&1||onSale(CATS[i][0]));
+ show(`<h2>Kediler · 🐟 ${wallet}</h2><div class="grid">`+order.map(i=>{const c=CATS[i],own=owned>>i&1,special=c[0]==='kartopu',tier=special?'legend yule':c[0]==='dansci'?'legend':c[2]>=200?'epic':c[2]>=60?'rare':'';
+  return btn('cat'+i,(special?`<span class="ribbon">🎄 ${onSale(c[0])?'SINIRLI SÜRE':'YILBAŞI ÖZEL'}</span>`:tier==='legend'?'<span class="ribbon">★ EFSANE</span>':'')+catPic(i)+`<b>${c[1]}</b><small>${c[3]}</small>${special&&!own?'<small class="until">⏳ 2 Ocak 00:00\'a kadar</small>':''}<div class="chips">${Object.entries(c[4]).map(([k,v])=>`<span>${PERKS[k](v)}</span>`).join('')}</div><span class="price ${own?'ok':''}">${i===sel?'✓ Seçili':own?'Seç':'🐟 '+c[2]}</span>`,`catcard ${tier} ${i===sel?'sel':''}`)}).join('')+'</div>'+btn('menu','← Geri','back'),true)}
 function tasks(){show('<h2>Görevler</h2>'+MISSIONS.map((m,i)=>{const v=Math.min(m[1](),m[2]),done=claimed>>i&1;
  return `<div class="card">${m[0]}<div class="bar"><i style="width:${v/m[2]*100}%"></i></div>${v}/${m[2]} · 🐟 ${m[3]} `+(done?'✅':v>=m[2]?'<br>'+btn('claim'+i,'Ödülü al'):'')+'</div>'}).join('')+btn('menu','← Geri','back'),true)}
 function help(){show(`<h2>Nasıl oynanır</h2><div class="card">👆 Dokun: zıpla, direklerin arasından geç<br>🎯 Tam ortadan geç: art arda bonus puan<br>🛡️ Kalkan: bir çarpışmayı affeder<br>🧲 Mıknatıs: balıkları çeker<br>⏳ Yavaşlatma: zaman ağırlaşır<br>👻 Hayalet: direklerin içinden geç<br>🐭 Minik: küçül</div><div class="card">❤️ Diriltme (takım): ölenleri döndürür<br>🤝 Takım kalkanı: herkese kalkan<br>Her 20 puanda harita değişir<br>Online'da 100 puanda görünüm 3D olur<br>15 puandan sonra bazı direkler hareket eder</div>`+btn('menu','← Geri','back'),true)}
@@ -132,7 +135,8 @@ ui.addEventListener('click',e=>{const el=e.target.closest('button');if(!el||!el.
  else if(a==='music'){music=music?0:1;save('music',music);settings()}
  else if(a.startsWith('claim')){const i=+a.slice(5);if(!(claimed>>i&1)){claimed|=1<<i;wallet+=MISSIONS[i][3];save('claimed',claimed);save('fish',wallet);beep(800,1800,.35,'sine',.12)}tasks()}
  else if(a.startsWith('cat')){const i=+a.slice(3),c=CATS[i];
-  if(!(owned>>i&1)){if(wallet<c[2]){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');el.querySelector('.price').textContent=(c[2]-wallet)+' balık eksik';return}
+  if(!(owned>>i&1)){if(!onSale(c[0])){shop();return}
+   if(wallet<c[2]){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');el.querySelector('.price').textContent=(c[2]-wallet)+' balık eksik';return}
    wallet-=c[2];owned|=1<<i;save('fish',wallet);save('owned',owned);beep(600,2000,.45,'sine',.14)}
   sel=i;save('sel',sel);const sc=ui.scrollTop;shop();ui.scrollTop=sc}});
 function pause(){state='pause';show('<h2>DURAKLATILDI</h2>'+btn('resume','▶ Devam','big back')+btn('quitrun','🏠 Ana menü'),true)}

@@ -86,3 +86,11 @@ toggleXmasPreview=function(){prevToggle();previewUntil=xmasForced()?performance.
  +'#nygift .card{min-width:240px}#nygift b{font-size:28px}';document.head.appendChild(s)}
 frame();countdown();
 })();
+
+// ---------- sınırlı süreli kedi Kartopu: 31 Aralık 2026 23:00 → 2 Ocak 2027 00:00 (Türkiye saati) ----------
+// Süre bitince satılmaz; o zamana kadar alanlarda kalır. Yönetici "yılbaşı önizleme" açıkken erken görebilir.
+const SALE_FROM=Date.UTC(2026,11,31,23)-TR,SALE_TO=Date.UTC(2027,0,2)-TR;
+onSale=id=>{if(id!=='kartopu')return true;const now=realNow();return xmasForced()||(now!==null&&now>=SALE_FROM&&now<SALE_TO)};
+let selling=false;
+setInterval(()=>{const v=onSale('kartopu');if(v===selling)return;selling=v;
+ if(ui.classList.contains('on')&&ui.querySelector('.catcard')){const sc=ui.scrollTop;shop();ui.scrollTop=sc}},500);

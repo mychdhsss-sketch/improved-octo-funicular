@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -31,19 +31,19 @@
    "size": 304853
   },
   "art.js": {
-   "sha": "ea8e25ecc41f4572bcbbcb54fe7f5d81deffa3ae257bf774b7de74245ac007d5",
-   "size": 23322
+   "sha": "e55a45d3142f7df924d469f6a71a9a5533b9db2f0a5b226082c90409cb4f7243",
+   "size": 23684
   },
   "core.js": {
-   "sha": "f77530275c96946518c389f6356a3d7299e34096d40db768d9e9a9ffe2c88a93",
-   "size": 21432
+   "sha": "6609a1dd3ec971a65a0c2c4c9f6c8cd7116cfa6dca367c51edffb7e8c4d9bdc6",
+   "size": 22064
   },
   "mqtt.min.js": {
    "sha": "c73b6adefa3f04e50f779a02c8b472d206f5387cd6244a55b71052e9e9134a5e",
    "size": 348086
   },
   "online.js": {
-   "sha": "10ce15c7ff49d8170dcd997a0dbc7ec7b15c7de5e9fe8754370b4b4b1252521a",
+   "sha": "408b49d0039dfcaf2459286e9c1ff9dc543d12233a4e9ed67c103e254dd4bc03",
    "size": 20361
   },
   "admin.js": {
@@ -83,11 +83,11 @@
    "size": 2301
   },
   "bots.js": {
-   "sha": "e24eef99935add5f14a103ac7e5a65ead9771cb5dfc4ab4409f8f0da055f5f2f",
-   "size": 14175
+   "sha": "9586b4f5e7bc423895c2276a210a330505fc96b7eca145d73b738567ad463f61",
+   "size": 14205
   },
   "rooms.js": {
-   "sha": "24fafacaa76013dc79a5fbfec427264b1f40616781f1d1c34254fb51bcb830a0",
+   "sha": "ab46e30f5ff5c04d076f0aa9b06a3e0c96e06c8c3f8c573349c5ae3792a86ace",
    "size": 5539
   },
   "guard.js": {
@@ -95,16 +95,16 @@
    "size": 9747
   },
   "newyear.js": {
-   "sha": "e12df3451f203ba9e2540efdc8a79aa09bc58ada7e7d3d8c6f1fff2c5ee1e6eb",
-   "size": 6782
+   "sha": "7ab52fc33d244b2cbeef64e4d61df13507b10e2b72dfc03ef71db214e7399128",
+   "size": 7436
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
    "size": 50880
   },
   "style.css": {
-   "sha": "3cbef96fd573d2b98f04a569d92a10a057e8285ef80321f7c7c93d323c5096f7",
-   "size": 7185
+   "sha": "ab99f72779a15b14e04bae89147a436b3e629c783d7faccb60599fab4f982eb0",
+   "size": 7464
   },
   "c_bagiran.png": {
    "sha": "602877212aa38b1f0de21b1388e0a055754f673fc13bfb4416268fa8eb3ab361",
@@ -133,6 +133,10 @@
   "c_hippi.png": {
    "sha": "3160b0b4aea564ba2fdb8e7d3bffa4838aeca12bed93248c166ccc6a5d91b7d8",
    "size": 72615
+  },
+  "c_kartopu.webp": {
+   "sha": "5e541404829595be95f843f927de8058a03b019b46e075ce3d4a3e17960412ad",
+   "size": 190560
   },
   "c_noel.png": {
    "sha": "3b6f5baa607088b038f06d7a40e625ae91e1597f1635a5d23ecae91c905d29ab",

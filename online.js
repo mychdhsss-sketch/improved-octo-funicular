@@ -31,7 +31,7 @@ async function answer(n,m){if(!window.RTCPeerConnection||window.NO_RTC||n.offerK
  await pc.setRemoteDescription({type:'offer',sdp:String(m.sdp)});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);
  if(net===n&&n.pc===pc)pub(n,{t:'answer',id:n.id,k:m.k,sdp:pc.localDescription.sdp},true)}catch(e){}}
 // ---- oda ----
-function newNet(role,code){return{role,code,base:'ucankedi/v4/'+code+'/',id:Math.random().toString(36).slice(2,10),links:[],via:-1,q:0,lastQ:0,
+function newNet(role,code){return{role,code,base:'ucankedi/v5/'+code+'/',id:Math.random().toString(36).slice(2,10),links:[],via:-1,q:0,lastQ:0,
  players:new Map(),run:0,playing:false,phase:'lobby',rtt:0,dcRx:0,sendT:0,relayT:0,started:nowMs(),heard:0,ready:false,joined:false,x:0,tx:0,np:1,score:0}}
 function leave(){if(!net)return;const n=net;if(n.playing){wallet+=fish;fish=0;save('fish',wallet)}net=null;clearInterval(n.timer);
  const bye=JSON.stringify(n.role==='h'?{t:'close'}:{t:'bye',id:n.id});
