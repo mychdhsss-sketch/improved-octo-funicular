@@ -221,7 +221,8 @@ function hud(){
 function draw(){scene(state!=='menu',null);hud()}
 // menü ve mağazadaki canlı kedi resimleri
 function previews(){for(const c of ui.querySelectorAll('canvas.pv')){const w=c.clientWidth,h=c.clientHeight;if(!w)continue;
-  if(c.width!==Math.round(w*DPR)){c.width=Math.round(w*DPR);c.height=Math.round(h*DPR)}
+  const bw=Math.round(w*DPR),bh=Math.round(h*DPR);
+  if(c.width!==bw||c.height!==bh){c.width=bw;c.height=bh}   // tarayıcının varsayılan boyutu (300×150) tesadüfen tutabilir: ikisine de bak
   const main=g;g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,w,h);const i=+c.dataset.cat,id=CATS[i][0];
   drawCat(id,w/2,h/2+Math.sin(t*3+i)*h*.03,Math.min(w,h)*.68,false);g=main}}
 let prev=0;

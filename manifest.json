@@ -1,5 +1,5 @@
 {
- "version": 32,
+ "version": 33,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -35,8 +35,8 @@
    "size": 23684
   },
   "core.js": {
-   "sha": "6609a1dd3ec971a65a0c2c4c9f6c8cd7116cfa6dca367c51edffb7e8c4d9bdc6",
-   "size": 22064
+   "sha": "6633658ad310a7ce0d32fbacf5c4e8a1aed0af8cf96e1ab12c2aabcfa1ebbae9",
+   "size": 22172
   },
   "mqtt.min.js": {
    "sha": "c73b6adefa3f04e50f779a02c8b472d206f5387cd6244a55b71052e9e9134a5e",
