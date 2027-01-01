@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 38,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -19,7 +19,8 @@
   "bots.js",
   "rooms.js",
   "guard.js",
-  "newyear.js"
+  "newyear.js",
+  "bakim.js"
  ],
  "styles": [
   "font.css",
@@ -98,13 +99,17 @@
    "sha": "b528732b85f1a12fc85c4e0f1fab4f3b0542f4a88e633d176c2522a7cbc0b62f",
    "size": 8291
   },
+  "bakim.js": {
+   "sha": "65721d9305e88e37ee6d4b17b56eb416cd03857ef6235f6f24c8f89ec2dd30db",
+   "size": 13650
+  },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
    "size": 50880
   },
   "style.css": {
-   "sha": "638e7f4dac12df145d9a6651a99a3de7a6af088ceb9af639a33c7e4dfa77c54f",
-   "size": 7823
+   "sha": "d84d6668864ad49bfa82661f354b5f4f182d8c526298042f29ef06109c2ea52b",
+   "size": 14462
   },
   "c_bagiran.png": {
    "sha": "602877212aa38b1f0de21b1388e0a055754f673fc13bfb4416268fa8eb3ab361",
