@@ -94,3 +94,25 @@ onSale=id=>{if(id!=='kartopu')return true;const now=realNow();return xmasForced(
 let selling=false;
 setInterval(()=>{const v=onSale('kartopu');if(v===selling)return;selling=v;
  if(ui.classList.contains('on')&&ui.querySelector('.catcard')){const sc=ui.scrollTop;shop();ui.scrollTop=sc}},500);
+
+// ---------- satış sayacı: ana ekranda sağ üstte ve mağazadaki kartın sağ üstünde ----------
+// Kartopu satıştayken, satıştan kalkmasına ne kadar kaldığı görünür (internet saatiyle).
+function saleLeft(){const now=realNow();if(now===null||!onSale('kartopu')||now>=SALE_TO)return null;
+ const s=Math.ceil((SALE_TO-now)/1000),two=n=>String(n).padStart(2,'0');return two(s/3600|0)+':'+two(s/60%60|0)+':'+two(s%60)}
+function saleTimer(){const left=saleLeft(),main=ui.classList.contains('on')&&ui.classList.contains('main'),card=ui.querySelector('.catcard[data-a=cat10]');
+ let chip=ui.querySelector('.salechip'),tag=ui.querySelector('.saletime');
+ if(left===null||!main){if(chip)chip.remove()}
+ else{if(!chip){ui.insertAdjacentHTML('beforeend','<button class="salechip" data-a="shop"><span>🎄 Kartopu</span><b></b><span>kaldı</span></button>');chip=ui.querySelector('.salechip')}
+  chip.classList.toggle('low',isAdmin());   // yöneticide mod düğmesinin altında
+  const b=chip.querySelector('b');if(b.textContent!==left)b.textContent=left}
+ // yöneticide sayaç daha aşağıda olduğu için kutlama yazısı onun altına iner
+ const banner=main&&chip&&chip.isConnected&&ui.querySelector('.nybanner');
+ if(banner){const c=chip.getBoundingClientRect(),r=banner.getBoundingClientRect();   // çakışıyorsa yazıyı sayacın altına indir
+  if(c.left<r.right&&c.top<r.bottom&&r.top<c.bottom)banner.style.marginTop=(parseFloat(banner.style.marginTop)||0)+Math.ceil(c.bottom-r.top)+4+'px'}
+ if(left===null||!card){if(tag)tag.remove()}
+ else{if(!tag){card.insertAdjacentHTML('beforeend','<span class="saletime"></span>');tag=card.querySelector('.saletime')}
+  const v='⏳ '+left;if(tag.textContent!==v)tag.textContent=v}}
+const saleMenu=menu;menu=function(){saleMenu();saleTimer()};
+const saleShop=shop;shop=function(){saleShop();saleTimer()};
+setInterval(saleTimer,250);
+saleTimer();

@@ -1,5 +1,5 @@
 {
- "version": 34,
+ "version": 35,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -95,16 +95,16 @@
    "size": 9747
   },
   "newyear.js": {
-   "sha": "7ab52fc33d244b2cbeef64e4d61df13507b10e2b72dfc03ef71db214e7399128",
-   "size": 7436
+   "sha": "b0b6a7847217051b46c984480b3b12a81e18e4068445a9097bdfdbd2306a2475",
+   "size": 9343
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
    "size": 50880
   },
   "style.css": {
-   "sha": "ab99f72779a15b14e04bae89147a436b3e629c783d7faccb60599fab4f982eb0",
-   "size": 7464
+   "sha": "5929bbf585fb7bfade99b25fb156f64e1e048827a75512eda931fa02bd8043b3",
+   "size": 8120
   },
   "c_bagiran.png": {
    "sha": "602877212aa38b1f0de21b1388e0a055754f673fc13bfb4416268fa8eb3ab361",

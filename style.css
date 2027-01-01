@@ -63,3 +63,7 @@ button.sel:not(.catcard){background:linear-gradient(#d4ffc2,#8ee67a)}
 .catcard.legend.yule{background:linear-gradient(120deg,#0b1f4d,#1d4f8f,#b3132b,#19744a);background-size:300% 100%}
 .catcard.legend.yule canvas.pv{width:190px;height:190px}
 .catcard .until{min-height:0;background:rgba(0,0,0,.35);border-radius:9px;padding:1px 10px;margin-top:2px}
+.salechip{position:fixed;right:12px;top:calc(var(--sat) + 68px);width:auto;min-width:0;min-height:0;margin:0;padding:5px 7px;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(#f0445a,#a80f28);border-radius:14px;white-space:nowrap}
+.salechip.low{top:calc(var(--sat) + 126px)}
+.salechip b{font-size:15px;color:#ffe45e;font-variant-numeric:tabular-nums}
+.catcard .saletime{position:absolute;top:8px;right:10px;background:#e0264a;color:#fff;border:2px solid var(--ink);border-radius:10px;font-size:12px;font-weight:700;padding:1px 8px;font-variant-numeric:tabular-nums}
