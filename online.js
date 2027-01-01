@@ -199,7 +199,8 @@ draw=function(){if(!net||!net.playing)return solo.draw();const n=net,st=state;
  posts.forEach(p=>p.x+=dx);y-=dy;
  hud();
  const list=others(),alive=list.filter(p=>p.a).length+(st==='play'?1:0);
- pill(W-84,top0,72,32);txt('👥 '+alive+'/'+(list.length+1),W-48,top0+17,17);
+ const ax=isAdmin()?62/K:0;   // köşede admin MOD düğmesi varsa sayaç onun soluna kayar
+ pill(W-84-ax,top0,72,32);txt('👥 '+alive+'/'+(list.length+1),W-48-ax,top0+17,17);
  if(nowMs()-n.heard>3000&&!isHost())txt('Bağlantı zayıf…',W/2,H-24,16,'#ffd23f');else if(!isHost()&&n.rtt)txt(quality(),W/2,H-24,13);
  if(st==='dead'){const alive_=anyAlive();txt(alive_?'Geri doğuyorsun':'Takım arkadaşı bekleniyor…',W/2,H*.3,26,'#ffd23f');if(alive_)txt(Math.max(1,Math.ceil(n.wait)),W/2,H*.3+52,60)}
  const left=n.start-nowMs();if(left>0)txt(Math.ceil(left/1000),W/2,H*.32,90,'#ffd23f')};

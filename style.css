@@ -64,3 +64,5 @@ button.sel:not(.catcard){background:linear-gradient(#d4ffc2,#8ee67a)}
 .catcard.legend.yule canvas.pv{width:190px;height:190px}
 .catcard .until{min-height:0;background:rgba(0,0,0,.35);border-radius:9px;padding:1px 10px;margin-top:2px}
 .catcard .saletime{position:absolute;top:8px;right:10px;background:#e0264a;color:#fff;border:2px solid var(--ink);border-radius:10px;font-size:12px;font-weight:700;padding:1px 8px;font-variant-numeric:tabular-nums}
+/* oyun sırasında hesap düğmesi yok: admin MOD düğmesi onun yerine, köşeye çıkar */
+#ui:not(.on)~#modbtn{top:calc(var(--sat) + 10px)}
