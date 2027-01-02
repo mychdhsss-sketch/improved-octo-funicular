@@ -1,5 +1,5 @@
 {
- "version": 38,
+ "version": 39,
  "minNative": 13,
  "scripts": [
   "sounds.js",
@@ -100,16 +100,16 @@
    "size": 8291
   },
   "bakim.js": {
-   "sha": "65721d9305e88e37ee6d4b17b56eb416cd03857ef6235f6f24c8f89ec2dd30db",
-   "size": 13650
+   "sha": "995a106aa18d88e8cd470763b26281d22221a563bca5a18a71cb1d1a894f0988",
+   "size": 13892
   },
   "font.css": {
    "sha": "bf4a31170f4a47192580195fcfb65005c699d01fbc35971076ed16f5bf2acdf7",
    "size": 50880
   },
   "style.css": {
-   "sha": "d84d6668864ad49bfa82661f354b5f4f182d8c526298042f29ef06109c2ea52b",
-   "size": 14462
+   "sha": "126cde5464fc962ee13785727126dad4f978080db79e99206d4b2e1a5e4710db",
+   "size": 14479
   },
   "c_bagiran.png": {
    "sha": "602877212aa38b1f0de21b1388e0a055754f673fc13bfb4416268fa8eb3ab361",

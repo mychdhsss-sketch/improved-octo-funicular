@@ -73,7 +73,7 @@ button.sel:not(.catcard){background:linear-gradient(#d4ffc2,#8ee67a)}
 #bakim>*{position:relative}
 #bakim button{width:auto;min-height:0;margin:0}
 .bk-top{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
-#bakim .bk-hammer{width:56px;height:56px;padding:0;border-radius:18px;font-size:29px;background:linear-gradient(#ffe45e,#ffb52e)}
+#bakim .bk-hammer{font-size:15px;padding:9px 13px;border-radius:16px;white-space:nowrap}
 .bk-clock{background:rgba(43,29,68,.82);border:3px solid var(--ink);border-radius:18px;padding:3px 13px 5px;line-height:1.15;box-shadow:0 4px 0 rgba(43,29,68,.45)}
 .bk-clock b{display:block;font-size:27px;font-variant-numeric:tabular-nums;color:#ffd23f}.bk-clock small{display:block;font-size:11.5px;font-weight:600;opacity:.9}
 .bk-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
@@ -81,14 +81,14 @@ button.sel:not(.catcard){background:linear-gradient(#d4ffc2,#8ee67a)}
 .bk-stage i{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 70%);animation:bkglow 3s ease-in-out infinite}
 .bk-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes bkglow{50%{transform:scale(1.08)}}
-.bk-name{background:rgba(43,29,68,.75);border-radius:20px;padding:3px 14px;font-weight:700;font-size:14px;animation:bkname .35s ease-out}
+.bk-name{background:var(--ink);border-radius:20px;padding:3px 16px;font-weight:700;font-size:15px;animation:bkname .35s ease-out}
 @keyframes bkname{from{opacity:0;transform:translateY(7px)}}
-#bakim h1{margin:12px 0 0;font-size:clamp(38px,13vw,54px);line-height:1.05;color:#ffd23f;font-weight:700;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);white-space:nowrap}
-#bakim h2{margin:8px 0 0;font-size:clamp(25px,8.4vw,34px);color:#fff;font-weight:700;text-shadow:0 3px 0 var(--ink);white-space:nowrap}
+#bakim .logo{margin:10px 0 0}
+#bakim h2{margin:16px 0 0;font-size:clamp(19px,5.6vw,23px);line-height:1.35;color:#fff;font-weight:700;text-shadow:none;white-space:nowrap;background:linear-gradient(#f0445a,#a80f28);border:3px solid var(--ink);border-radius:14px;padding:3px 18px;box-shadow:0 4px 0 rgba(43,29,68,.4)}
 .bk-dots i{display:inline-block;font-style:normal;animation:bkdot 1.2s ease-in-out infinite;width:.3em}
 .bk-dots i:nth-child(2){animation-delay:.16s}.bk-dots i:nth-child(3){animation-delay:.32s}
 @keyframes bkdot{0%,60%,100%{transform:translateY(0);opacity:.25}30%{transform:translateY(-.32em);opacity:1}}
-#bakim p{margin:8px 0 0;font-size:15px;font-weight:600;text-shadow:0 1px 2px rgba(43,29,68,.65)}
+#bakim .bk-mid p{margin:11px 0 0;font-size:14px;font-weight:700;background:rgba(43,29,68,.72);border-radius:20px;padding:5px 13px}
 .bk-eta{width:min(330px,100%);flex:none;background:#fff8ea;color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);overflow:hidden;padding-bottom:9px}
 .bk-tape{height:11px;background:repeating-linear-gradient(-45deg,#ffd23f 0 12px,var(--ink) 12px 24px);background-size:34px 100%;animation:bktape .9s linear infinite;border-bottom:2px solid var(--ink)}
 @keyframes bktape{to{background-position:34px 0}}
@@ -117,7 +117,7 @@ button.sel:not(.catcard){background:linear-gradient(#d4ffc2,#8ee67a)}
 #bakim .bk-list input{display:block;width:100%;box-sizing:border-box;margin-bottom:8px}
 #bakim .bk-list button.big{display:block;width:100%}
 #bakim .bk-list p.bk-err{justify-content:center;color:#c0143c;min-height:1em;margin:0 0 6px}
-@media (max-height:620px){.bk-stage{width:min(170px,30vh)}#bakim h1{font-size:36px;margin-top:6px}#bakim h2{font-size:24px;margin-top:4px}#bakim p{display:none}.bk-eta b{font-size:26px}#bakim .bk-hammer{width:48px;height:48px;font-size:24px}}
+@media (max-height:620px){.bk-stage{width:min(130px,22vh)}#bakim .logo{margin-top:14px}#bakim .logo i{font-size:28px}#bakim .logo b{font-size:46px}#bakim h2{font-size:18px;margin-top:10px}#bakim p{display:none}.bk-eta b{font-size:26px}#bakim .bk-hammer{font-size:14px;padding:7px 11px}}
 /* yönetici: bakım açıkken MOD düğmesinde uyarı */
 #modbtn.bk::after{content:'🔧';position:absolute;left:-7px;bottom:-5px;font-size:17px}
 .bk-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(340px,100%)}

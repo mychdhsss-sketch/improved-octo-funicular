@@ -4,6 +4,7 @@
 // ---------- güncelleme notları (her güncellemede en üste eklenir) ----------
 const Y='y',I='i',D='d',TAG={y:'YENİ',i:'İYİLEŞTİRME',d:'DÜZELTME'};
 const NOTES=[
+ ['39','2 Ocak',[[I,'Bakım molası ekranının yazıları ve düğmeleri ana ekranın tarzına getirildi']]],
  ['38','1 Ocak',[[Y,'Bakım molası ekranı'],[Y,'Güncelleme notları (çekiç düğmesi)']]],
  ['35–36','1 Ocak',[[Y,'Kartopu kartında satışın bitmesine kalan süre']]],
  ['34','31 Aralık',[[I,'Yılbaşı teması ve müziği açılışta hemen başlıyor']]],
@@ -58,9 +59,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 // ---------- ekran ----------
 const el=document.createElement('div');el.id='bakim';el.hidden=true;
 el.innerHTML=`<i class="bk-cloud c1"></i><i class="bk-cloud c2"></i><i class="bk-cloud c3"></i><i class="bk-hill h1"></i><i class="bk-hill h2"></i>
- <div class="bk-top"><button class="bk-hammer" data-k="notes" aria-label="Güncelleme notları">🔨</button><div class="bk-clock"><b></b><small></small></div></div>
+ <div class="bk-top"><button class="bk-hammer" data-k="notes" aria-label="Güncelleme notları">🔨 Notlar</button><div class="bk-clock"><b></b><small></small></div></div>
  <div class="bk-mid"><div class="bk-stage"><i></i><canvas></canvas></div><span class="bk-name"></span>
-  <h1 data-k="title">UÇAN KEDİ</h1><h2>Bakım Molası<span class="bk-dots"><i>.</i><i>.</i><i>.</i></span></h2><p>Oyunu güzelleştiriyoruz, birazdan döneceğiz.</p></div>
+  <div class="logo"><i data-k="title">UÇAN</i><b data-k="title">KEDİ</b></div><h2>🔧 BAKIM MOLASI<span class="bk-dots"><i>.</i><i>.</i><i>.</i></span></h2><p>Oyunu güzelleştiriyoruz, birazdan döneceğiz.</p></div>
  <div class="bk-eta"><div class="bk-tape"></div><small>⏰ Tahmini bitiş</small><b></b><span></span></div>
  <button class="bk-exit" data-k="exit">✕ Önizlemeyi kapat</button>
  <div class="bk-sheet" hidden></div>`;
@@ -144,7 +145,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.
  if(a==='open'){pickEnd=st.on&&st.end?saat(st.end):'';adminScreen()}
  else if(a==='back')modPanel();
  else if(a==='plus'){pickEnd=saat(simdi()+ +b.dataset.m*6e4);adminScreen()}
- else if(a==='preview'){panel.style.display='none';preview=true;apply()}
+ else if(a==='preview'){if(net||state!=='menu')return adminScreen('Önizleme ana menüden açılır');panel.style.display='none';preview=true;apply()}
  else if(a==='on'){const end=endTime();if(!end)return adminScreen('Önce tahmini bitiş saatini seç');
   adminScreen('Gönderiliyor…');send(true,end,err=>adminScreen(err||'✅ Bakım açık. Oyuncular bakım ekranında.'))}
  else if(a==='off'){adminScreen('Gönderiliyor…');send(false,0,err=>adminScreen(err||'✅ Bakım bitti, oyun herkese açık.'))}});
